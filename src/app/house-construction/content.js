@@ -3,7 +3,7 @@ export const heroContent = {
     genre: "Residential Services",
     subtitle: "From foundation to flawless finish",
     description: "KochiPlaza Constructions delivers premium residential projects across Kerala. We turn your dream home into reality with improved architectural layouts and structural integrity.",
-    image: "/public/house/hero-1.png", // Placeholder as requested
+    image: "/assets/images/creation_2344042398.png",
 };
 
 export const descriptionContent = {
@@ -21,7 +21,7 @@ export const projectsContent = [
         title: "Our House Construction Process",
         genre: "Methodology",
         shortDescription: "A step-by-step guide to how we build your dream home.",
-        longDescription: "We follow a rigorous construction process starting from soil testing and architectural planning to structural construction and interior finishing. Our project management ensures on-time delivery and adherence to budget, keeping you informed at every stage.",
+        longDescription: "We discuss planning, structural work, finishing, scope, and budget with you before construction begins.",
         src: "/assets/images/creation_2344042398.png", // Reuse existing asset as placeholder
         color: "#011936"
     },
@@ -29,23 +29,23 @@ export const projectsContent = [
         title: "Why Choose Us",
         genre: "Our Standards",
         shortDescription: "Quality, transparency, and expertise in every brick.",
-        longDescription: "With over 25 years of experience in Kerala's construction industry, we offer uncompromised quality, transparent pricing, and robust warranties. Our team of certified engineers and architects is dedicated to excellence.",
+        longDescription: "Our house construction services cover planning, structural work, and finishing. Discuss your requirements, scope, and budget with our team before your project begins.",
         src: "/assets/images/house2.jpg",
         color: "#00A390"
     },
     {
-        title: "Featured Residential Projects",
-        genre: "Portfolio",
-        shortDescription: "Showcasing our finest residential works across Kerala.",
-        longDescription: "Explore our portfolio of completed luxury villas, modern apartments, and traditional Kerala-style homes. Each project reflects our commitment to superior design and durable construction.",
+        title: "Residential Project Planning",
+        genre: "Planning",
+        shortDescription: "Plan the scope, design preferences, and construction stages for your home.",
+        longDescription: "Discuss your residential requirements, design preferences, project scope, and the construction stages with the KochiPlaza team.",
         src: "/assets/images/high-tech.jpeg",
         color: "#eeadad"
     },
     {
-        title: "Start Your Project",
+        title: "Discuss Your Project",
         genre: "Contact Us",
-        shortDescription: "Ready to build? Let's discuss your requirements.",
-        longDescription: "Contact our expert team today for a free consultation and estimate. We are ready to bring your vision to life, whether it's a new build or a major renovation.",
+        shortDescription: "Contact the team to discuss your construction requirements.",
+        longDescription: "Share your project requirements and discuss the scope, budget, and next steps with the KochiPlaza team.",
         src: "/assets/images/o2n.jpg",
         color: "#adb5ee"
     }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import Modal from "../Modal/Modal";
 import { useState } from "react";
 
-export default function Menu({ }) {
+export default function Menu({ id }) {
   // console.log(content.map((item) => item.genre));
   const [modal, setModal] = useState({ active: false, index: 0 });
   return (
@@ -16,6 +16,9 @@ export default function Menu({ }) {
       exit="exit"
       initial="initial"
       className={styles.menu}
+      id={id}
+      role="navigation"
+      aria-label="Services menu"
     >
       <div className={styles.genres}>
         {content.map((item, index) => {

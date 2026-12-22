@@ -40,7 +40,15 @@ export default function Card({
           <p>{longDescription}</p>
           <div className={styles.imgContainer}>
             <motion.div style={{ scale: imageScale }} className={styles.inner}>
-              <img src={src} alt={`${title} by KochiPlaza Constructions - ${genre} in Kochi, Kerala`} title={`${title} - Construction Company in Kochi`} />
+              <Image
+                src={src}
+                alt={`${title} — ${genre}`}
+                title={`${title} (${genre})`}
+                width={1200}
+                height={900}
+                sizes="(max-width: 1240px) 85vw, 35vw"
+                loading="lazy"
+              />
             </motion.div>
           </div>
         </div>

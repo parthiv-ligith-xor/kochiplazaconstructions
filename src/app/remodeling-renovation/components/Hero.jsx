@@ -5,7 +5,7 @@ import styles from "./hero.module.scss";
 import { heroContent } from "../content";
 
 export default function Hero() {
-    const { title, genre, subtitle, description, video } = heroContent;
+    const { title, subtitle, description, video } = heroContent;
 
     const scrollToContent = () => {
         const totalHeight = window.innerHeight;
@@ -16,8 +16,8 @@ export default function Hero() {
         <div className={styles.heroContainer}>
             <div className={styles.contentWrapper}>
                 <div className={styles.textContent}>
-                    <h2 className={styles.genre}>{title}</h2>
-                    <h4 className={styles.title}>{subtitle}</h4>
+                    <h1 className={styles.genre}>{title}</h1>
+                    <p className={styles.title}>{subtitle}</p>
                     <p className={styles.subtitle}>{description}</p>
 
                     <div className={styles.buttonGroup}>
@@ -30,11 +30,10 @@ export default function Hero() {
                     <div className={styles.imageContainer} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {/* Video Element */}
                         <video
-                            width="100%"
-                            height="auto"
-                            autoPlay
-                            loop
-                            muted
+                            controls
+                            preload="none"
+                            poster="/assets/images/i1.jpg"
+                            aria-label="Renovation project video"
                             playsInline
                             style={{
                                 width: '100%',
@@ -45,7 +44,8 @@ export default function Hero() {
                             }}
                         >
                             <source src={video} type="video/mp4" />
-                            Your browser does not support the video tag.
+                            Your browser does not support video playback.
+                            <a href={video}>Download the renovation video</a>
                         </video>
                     </div>
                 </div>

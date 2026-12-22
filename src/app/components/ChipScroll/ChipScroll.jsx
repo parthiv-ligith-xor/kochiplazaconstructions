@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import styles from "./chipScroll.module.scss";
 import { useScroll, useTransform, motion, useMotionValueEvent } from "framer-motion";
 
@@ -9,69 +9,30 @@ const FRAME_PATH = "/ezgif/ezgif-frame-";
 
 export default function ChipScroll() {
     const containerRef = useRef(null);
-    const stickyRef = useRef(null); // Reference for the sticky wrapper
+    const stickyRef = useRef(null);
     const canvasRef = useRef(null);
-    const [images, setImages] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [loadProgress, setLoadProgress] = useState(0);
+    const imagesRef = useRef(new Map());
+    const currentFrameRef = useRef(0);
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end end"],
     });
 
-    // Map scroll progress to frame index
-    // 800vh container means finer control over frames
     const frameIndex = useTransform(scrollYProgress, [0, 1], [0, TOTAL_FRAMES - 1]);
 
-    // Load images
-    useEffect(() => {
-        let loadedCount = 0;
-        const imgArray = [];
-
-        const loadPromises = Array.from({ length: TOTAL_FRAMES }).map((_, i) => {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                const frameNum = (i + 1).toString().padStart(3, "0");
-                img.src = `${FRAME_PATH}${frameNum}.jpg`;
-
-                img.onload = () => {
-                    loadedCount++;
-                    setLoadProgress(Math.round((loadedCount / TOTAL_FRAMES) * 100));
-                    imgArray[i] = img;
-                    resolve(img);
-                };
-
-                img.onerror = () => {
-                    resolve(null);
-                };
-            });
-        });
-
-        Promise.all(loadPromises).then(() => {
-            setImages(imgArray);
-            setIsLoading(false);
-        });
-
-    }, []);
-
-    // Canvas drawing logic
-    // Canvas drawing logic
-    const renderFrame = (index) => {
+    const renderFrame = useCallback((index) => {
         const canvas = canvasRef.current;
-        if (!canvas || !images.length) return;
+        if (!canvas) return;
 
         const ctx = canvas.getContext("2d");
-        const img = images[Math.floor(index)];
+        const img = imagesRef.current.get(Math.floor(index));
 
         if (!img) return;
 
         const draw = () => {
             if (!canvas) return;
 
-            // Dimensions are now handled by handleResize, avoiding layout thrashing here
-
-            // Calculate aspect ratio for "cover" effect
             const canvasRatio = canvas.width / canvas.height;
             const imgRatio = img.width / img.height;
 
@@ -94,48 +55,68 @@ export default function ChipScroll() {
         };
 
         requestAnimationFrame(draw);
-    };
+    }, []);
+
+    const loadFrame = useCallback((index) => {
+        if (index < 0 || index >= TOTAL_FRAMES || imagesRef.current.has(index)) return;
+
+        const img = new Image();
+        imagesRef.current.set(index, img);
+        img.onload = () => {
+            if (index === currentFrameRef.current) renderFrame(index);
+        };
+        img.src = `${FRAME_PATH}${(index + 1).toString().padStart(3, "0")}.jpg`;
+    }, [renderFrame]);
 
     useMotionValueEvent(frameIndex, "change", (latest) => {
-        renderFrame(latest);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const index = Math.round(latest);
+        currentFrameRef.current = index;
+        loadFrame(index);
+        for (let nextIndex = index + 1; nextIndex <= Math.min(index + 3, TOTAL_FRAMES - 1); nextIndex++) {
+            loadFrame(nextIndex);
+        }
+        imagesRef.current.forEach((image, frame) => {
+            if (Math.abs(frame - index) > 8) imagesRef.current.delete(frame);
+        });
+        renderFrame(index);
     });
 
-    // Handle Resize
     useEffect(() => {
         const handleResize = () => {
             const canvas = canvasRef.current;
             if (canvas && canvas.parentElement) {
-                // Set canvas resolution to match device pixel ratio (DPR) for sharp rendering
                 const dpr = window.devicePixelRatio || 1;
                 const rect = canvas.parentElement.getBoundingClientRect();
 
                 canvas.width = rect.width * dpr;
                 canvas.height = rect.height * dpr;
 
-                // Redraw immediately
-                renderFrame(frameIndex.get());
+                renderFrame(currentFrameRef.current);
             }
         };
 
         window.addEventListener("resize", handleResize);
-        // initial sizing delayed slightly to ensure layout is ready
-        setTimeout(handleResize, 100);
+        const resizeTimeout = window.setTimeout(handleResize, 100);
 
-        return () => window.removeEventListener("resize", handleResize);
-    }, [images]);
+        return () => {
+            window.removeEventListener("resize", handleResize);
+            window.clearTimeout(resizeTimeout);
+        };
+    }, [renderFrame]);
 
-    // Initial draw
     useEffect(() => {
-        if (!isLoading && images.length > 0) {
-            renderFrame(0);
+        for (let index = 0; index < 4; index++) {
+            loadFrame(index);
         }
-    }, [isLoading, images]);
+    }, [loadFrame]);
 
 
     // Text Animations - Now mapped to sequential reading in the left panel
     // We use opacity and slight Y movement for smooth transitions
 
-    const text1Opacity = useTransform(scrollYProgress, [0, 0.1, 0.2], [0, 1, 0]);
+    const text1Opacity = useTransform(scrollYProgress, [0, 0.1, 0.2], [1, 1, 0]);
     const text1Y = useTransform(scrollYProgress, [0, 0.1, 0.2], [20, 0, -20]);
 
     const text2Opacity = useTransform(scrollYProgress, [0.2, 0.3, 0.4], [0, 1, 0]);
@@ -168,7 +149,7 @@ export default function ChipScroll() {
 
                     {/* Text 2 */}
                     <motion.div style={{ opacity: text2Opacity, y: text2Y }} className={styles.textWrapper}>
-                        <h2 className={styles.heading}>25+ Years <br />Construction Excellence.</h2>
+                        <h2 className={styles.heading}>Construction <br />Built Around You.</h2>
                         <p className={styles.subheading}>High-quality residential, commercial, and turnkey projects delivered with precision and durability.</p>
                     </motion.div>
 
@@ -180,14 +161,14 @@ export default function ChipScroll() {
 
                     {/* Text 4 */}
                     <motion.div style={{ opacity: text4Opacity, y: text4Y }} className={styles.textWrapper}>
-                        <h2 className={styles.heading}>Sustainable <br />Living.</h2>
-                        <p className={styles.subheading}>Incorporating eco-friendly materials and energy-efficient designs for a greener future.</p>
+                        <h2 className={styles.heading}>Designed for <br />Everyday Life.</h2>
+                        <p className={styles.subheading}>Discuss the materials, layout, and requirements that matter for your project.</p>
                     </motion.div>
 
                     {/* Text 5 */}
                     <motion.div style={{ opacity: text5Opacity, y: text5Y }} className={styles.textWrapper}>
-                        <h2 className={styles.heading}>Build Your <br />Vision.</h2>
-                        <p className={styles.subheading}>The trusted construction partner for the next generation of spaces.</p>
+                        <h2 className={styles.heading}>Plan Your <br />Next Project.</h2>
+                        <p className={styles.subheading}>Contact the team to discuss your requirements, scope, and next steps.</p>
                         <button className={styles.button}>Explore Our Projects</button>
                     </motion.div>
 
@@ -196,13 +177,8 @@ export default function ChipScroll() {
                 {/* Right Side: Animation */}
                 <div className={styles.animationSide}>
                     <div className={styles.canvasWrapper}>
-                        <canvas ref={canvasRef} className={styles.canvas} />
+                        <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
                     </div>
-                    {isLoading && (
-                        <div className={styles.loader}>
-                            <span>System Initializing... {loadProgress}%</span>
-                        </div>
-                    )}
                 </div>
 
             </div>

@@ -36,6 +36,7 @@ Once the dev server is running, verify the following:
 - [ ] Primary office address displayed
 - [ ] Branch office address displayed
 - [ ] Phone number: 98951 69005 (clickable)
+- [ ] Email link: ligith@gmail.com (mailto link)
 - [ ] Business hours: Monday - Saturday: 9:00 AM - 5:30 PM
 - [ ] All 14 Kerala districts listed
 - [ ] Social links: Facebook, Instagram, Call Us
@@ -45,7 +46,7 @@ Once the dev server is running, verify the following:
 - [ ] Commercial Construction - Commercial Buildings
 - [ ] Turnkey Projects - Complete Solutions
 - [ ] Renovation Services - Remodeling
-- [ ] Interior Design - Interior Solutions
+- [ ] Swimming Pool Construction - Pool Construction
 
 ---
 
@@ -55,28 +56,30 @@ Once the dev server is running, verify the following:
 
 Check for:
 
-**Meta Tags**:
+**Metadata**:
 ```html
-<title>KochiPlaza Constructions | Best Construction Company in Kochi, Ernakulam, Kerala</title>
-<meta name="description" content="KochiPlaza Constructions is a trusted construction company in Kochi, Ernakulam, Kerala offering residential, commercial & turnkey construction services across all Kerala districts...">
-<meta name="keywords" content="construction company in Kochi, builders in Ernakulam, best construction company in Kerala...">
-<meta name="geo.region" content="IN-KL">
-<meta name="geo.placename" content="Kochi, Kerala">
+<title>Construction Company in Kochi | KochiPlaza Constructions</title>
+<meta name="description" content="KochiPlaza Constructions offers house construction, commercial construction, turnkey projects, renovation, interior design, and swimming pool construction across Kochi and Kerala.">
+<link rel="canonical" href="https://www.kochiplaza.in/">
 ```
+Confirm there is no `meta name="keywords"` tag and each service route has distinct title and description metadata.
 
 **Structured Data** (JSON-LD):
 ```html
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["ConstructionCompany", "LocalBusiness"],
+  "@type": "Organization",
+  "@id": "https://www.kochiplaza.in/#organization",
   "name": "KochiPlaza Constructions",
+  "url": "https://www.kochiplaza.in/",
+  "logo": "https://www.kochiplaza.in/assets/images/logo.png",
   "telephone": "+91-98951-69005",
-  "address": [...],
-  "areaServed": [...]
+  "areaServed": { "@type": "State", "name": "Kerala" }
 }
 </script>
 ```
+Service pages also include page-specific `Service` JSON-LD.
 
 ---
 
@@ -85,7 +88,7 @@ Check for:
 #### A. Rich Results Test
 1. Go to: https://search.google.com/test/rich-results
 2. Enter your website URL
-3. Verify "LocalBusiness" and "ConstructionCompany" schemas are detected
+3. Verify the Organization and page-specific Service JSON-LD are valid
 4. Check for zero errors
 
 #### B. Mobile-Friendly Test
@@ -108,16 +111,15 @@ Right-click on any image and select "Inspect" or "Inspect Element"
 
 **Check for**:
 - [ ] All images have descriptive `alt` attributes
-- [ ] Alt text includes keywords like "KochiPlaza Constructions", "Kochi", "Kerala"
-- [ ] Images have `title` attributes
-- [ ] No images with empty or generic alt text (e.g., "image", "slide-1")
+- [ ] Alt text describes the image without keyword repetition
+- [ ] Decorative images use empty alt text
+- [ ] Image dimensions, responsive sizes, and lazy loading are appropriate
 
 **Example**:
 ```html
-<img 
-  src="/assets/images/blobism.jpg" 
-  alt="Residential Construction by KochiPlaza Constructions - House Construction in Kochi, Kerala" 
-  title="Residential Construction - Best Construction Company in Kerala"
+<img
+  src="/assets/images/f1.png"
+  alt="Swimming pool design with a tiled finish"
 />
 ```
 
@@ -127,11 +129,12 @@ Right-click on any image and select "Inspect" or "Inspect Element"
 
 #### Heading Structure
 - [ ] Only ONE H1 tag per page
-- [ ] H1 contains primary keywords
+- [ ] H1 clearly describes the page purpose
 - [ ] Proper heading hierarchy (H1 → H2 → H3 → H4)
 
 #### Links
 - [ ] Phone number is clickable (tel: link)
+- [ ] Consultation email is a valid mailto link
 - [ ] All navigation links work
 - [ ] Social media links open correctly
 
@@ -217,8 +220,8 @@ After deploying the website:
 
 1. **Submit Sitemap**
    - Go to Google Search Console
-   - Add property: https://kochiplazaconstructions.com
-   - Submit sitemap: https://kochiplazaconstructions.com/sitemap.xml
+   - Add property: https://www.kochiplaza.in
+   - Submit sitemap: https://www.kochiplaza.in/sitemap.xml
 
 2. **Request Indexing**
    - In Search Console, use "URL Inspection" tool
@@ -245,7 +248,7 @@ To maximize local SEO:
    - Business name: KochiPlaza Constructions
    - Category: Construction Company
    - Phone: 98951 69005
-   - Website: https://kochiplazaconstructions.com
+   - Website: https://www.kochiplaza.in
    - Hours: Monday-Saturday, 9:00 AM - 5:30 PM
    - Service areas: All Kerala districts
 
@@ -284,7 +287,7 @@ Install Google Analytics 4:
 - Page views
 - Phone number clicks
 - Service menu interactions
-- Contact form submissions (if added)
+- Consultation email link clicks
 
 ---
 
@@ -295,14 +298,14 @@ Install Google Analytics 4:
 - [ ] Structured data validated
 - [ ] Images have proper alt text
 - [ ] Phone numbers clickable
-- [ ] Business hours correct
-- [ ] Both addresses displayed
+- [ ] Business hours and addresses verified against current business listings
 - [ ] All Kerala districts mentioned
 - [ ] No broken links
 - [ ] Mobile-friendly
 - [ ] Fast loading speed
 - [ ] No console errors
 - [ ] Production build successful
+- [ ] No unsupported ratings, testimonials, project counts, awards, or certifications
 
 ---
 

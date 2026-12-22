@@ -12,7 +12,7 @@ const content = {
     heading: "Building Construction Overview",
     text: "We specialize in delivering high-quality residential and commercial buildings that stand the test of time. From structural planning to compliance and safety standards, our scalable construction solutions ensure every project meets the highest benchmarks of engineering and design. We build with precision, integrity, and a commitment to excellence.",
     images: [
-        { src: "/assets/images/house1.jpg", alt: "Residential Building" },
+        { src: "/assets/images/house1.png", alt: "Residential building" },
         { src: "/assets/images/house2.jpg", alt: "Commercial Complex" },
         { src: "/assets/images/house3.png", alt: "Structural Engineering" }
     ]

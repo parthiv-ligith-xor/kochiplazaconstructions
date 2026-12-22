@@ -109,17 +109,6 @@
     z-index: 1;
 }
 
-.loader {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 20;
-    color: rgba(255, 255, 255, 0.9);
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-}
-
 /* Text Styling */
 .textWrapper {
     position: absolute;
@@ -212,5 +201,16 @@
 
     @media (max-width: 968px) {
         display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .container {
+            height: auto;
+            min-height: 100vh;
+        }
+
+        .stickyWrapper {
+            position: relative;
+        }
     }
 }

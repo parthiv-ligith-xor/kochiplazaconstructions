@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import Content from "./MainContent/Content";
 import content from "../../../content/content.json";

@@ -54,14 +54,14 @@ India
 
 **Formatted for tel: link**: +919895169005
 
-### Email (if applicable)
+### Email
 ```
-[Add email address here when available]
+ligith@gmail.com
 ```
 
 ### Website
 ```
-https://kochiplazaconstructions.com
+https://www.kochiplaza.in
 ```
 
 ---
@@ -356,7 +356,7 @@ For Google Business Profile and website:
 Business Name: KochiPlaza Constructions
 Category: Construction Company
 Phone: 98951 69005
-Website: https://kochiplazaconstructions.com
+Website: https://www.kochiplaza.in
 
 Address 1:
 4756+4P5 Constructions, NH66, Kavilnada, Koonammavu, Kochi, Kerala 683518
@@ -386,7 +386,7 @@ Kasaragod, Kannur, Wayanad, Kozhikode, Malappuram, Palakkad, Thrissur, Ernakulam
 📍 Kochi, Ernakulam, Kerala
 🏠 Residential | Commercial | Turnkey Projects
 📞 98951 69005
-🌐 kochiplazaconstructions.com
+🌐 www.kochiplaza.in
 ✨ Serving all Kerala districts
 ```
 

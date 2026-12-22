@@ -28,6 +28,11 @@
     margin: 0;
     white-space: nowrap;
     flex-shrink: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 8px 0;
+    cursor: pointer;
 
     &:hover {
       cursor: pointer;
@@ -55,6 +60,11 @@
     margin: 0;
     white-space: nowrap;
     flex-shrink: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 8px 0;
+    cursor: pointer;
 
     &:hover {
       cursor: pointer;
@@ -63,6 +73,9 @@
 
   .hamburger {
     display: none; // Hidden by default on large screens
+    color: inherit;
+    background: transparent;
+    border: 0;
   }
 
   &.open {
@@ -94,9 +107,61 @@
   right: 60px;
   color: white;
   z-index: 151;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 
-  &:hover {
-    cursor: pointer;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.fallbackNavigation {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 200;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 16px;
+  background: #fff;
+  color: #111;
+
+  a {
+    color: inherit;
+  }
+}
+
+.menuOpener:focus-visible,
+.contactLink:focus-visible,
+.hamburger:focus-visible,
+.close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.menuOpener,
+.contactLink {
+  min-height: 44px;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: inherit;
+}
+
+.hamburger {
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    pointer-events: none;
   }
 }
 
@@ -139,9 +204,8 @@
       flex-direction: column;
       justify-content: center;
       gap: 6px;
-      width: 30px;
-      height: 30px;
-      cursor: pointer;
+      width: 44px;
+      height: 44px;
 
       span {
         display: block;
@@ -151,6 +215,7 @@
         border-radius: 2px;
         transition: all 0.3s ease;
       }
+
     }
 
     .logo {
@@ -166,5 +231,13 @@
     .contactLink {
       display: none;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .islandNav,
+  .islandNav .logo .logoImage,
+  .islandNav .hamburger span {
+    transition: none;
   }
 }

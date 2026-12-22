@@ -17,8 +17,8 @@ export default function Hero() {
         <div className={styles.heroContainer}>
             <div className={styles.contentWrapper}>
                 <div className={styles.textContent}>
-                    <h2 className={styles.genre}>{title}</h2>
-                    <h4 className={styles.title}>{subtitle}</h4>
+                    <h1 className={styles.genre}>{title}</h1>
+                    <p className={styles.title}>{subtitle}</p>
                     <p className={styles.subtitle}>{description}</p>
 
                     <div className={styles.buttonGroup}>
@@ -31,7 +31,10 @@ export default function Hero() {
                     <div className={styles.imageContainer}>
                         <ThreeDObject
                             src="/assets/images/building2.png"
-                            alt="Building Construction 3D Model"
+                            alt="Commercial building design model"
+                            width={1716}
+                            height={2328}
+                            priority
                         />
                     </div>
                 </div>

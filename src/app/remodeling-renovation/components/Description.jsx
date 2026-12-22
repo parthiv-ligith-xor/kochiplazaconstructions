@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./description.module.scss";
@@ -49,7 +50,7 @@ export default function Description() {
         <>
             <div ref={descriptionRef} className={styles.descriptionContainer}>
                 <div className={styles.description}>
-                    <h1>{heading}</h1>
+                    <h2>{heading}</h2>
                     <p className={styles.descriptionText}>
                         {descriptionSplit.map((child, index) => (
                             <span key={index}>{child}</span>
@@ -60,7 +61,7 @@ export default function Description() {
                     <div className={styles.images}>
                         {images.map((img, i) => (
                             <div key={i} className={styles.imageContainer}>
-                                <img src={img.src} alt={img.alt} />
+                                <Image src={img.src} alt={img.alt} width={1200} height={900} sizes="(max-width: 740px) 70vw, (max-width: 1040px) 46vw, 26vw" loading="lazy" />
                             </div>
                         ))}
                     </div>

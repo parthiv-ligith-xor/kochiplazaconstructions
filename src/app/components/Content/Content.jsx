@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import projects from "../../../content/content.json";
 import Card from "./Card/Card";

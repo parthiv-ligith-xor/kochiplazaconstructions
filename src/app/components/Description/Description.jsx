@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,9 +15,9 @@ export default function Description() {
   });
   const height = useTransform(scrollYProgress, [0.9, 1], [50, 0]);
 
-  const description = `KochiPlaza Constructions is a trusted construction company in Kochi, Ernakulam, serving clients across all districts of Kerala.
-    With two physical locations in Kochi and a team of experienced builders in Ernakulam, we offer comprehensive construction services including residential construction, commercial buildings, turnkey projects, renovation services, and interior design.
-    From Kasaragod to Thiruvananthapuram, we deliver quality construction with superior craftsmanship. Scroll to explore our services!`;
+  const description = `KochiPlaza Constructions provides construction services in Kochi and Kerala.
+    Services include residential and commercial construction, turnkey projects, renovation, interior design, and swimming pool construction.
+    Explore the service pages to learn more about project scope and next steps.`;
   const descriptionSplit = description.split("");
 
   useLayoutEffect(() => {
@@ -43,7 +44,7 @@ export default function Description() {
     <>
       <div ref={descriptionRef} className={styles.descriptionContainer}>
         <div className={styles.description}>
-          <h1>Best Construction Company in Kochi, Ernakulam, Kerala</h1>
+          <h2>Construction Company in Kochi and Kerala</h2>
           <p className={styles.descriptionText}>
             {descriptionSplit.map((child, index) => (
               <span key={index}>{child}</span>
@@ -53,13 +54,13 @@ export default function Description() {
         <div className={styles.illustrations}>
           <div className={styles.images}>
             <div className={styles.imageContainer}>
-              <img src="/assets/images/house3.png" alt="Residential construction project in Kochi by KochiPlaza Constructions" title="House Construction in Kerala" />
+              <Image src="/assets/images/house3.png" alt="Residential construction project in Kochi" title="Residential construction" width={4096} height={4096} sizes="(max-width: 740px) 70vw, (max-width: 1040px) 46vw, 26vw" loading="lazy" />
             </div>
             <div className={styles.imageContainer}>
-              <img src="/assets/images/building1.png" alt="Renovation services in Ernakulam by KochiPlaza Constructions" title="Renovation Services Kerala" />
+              <Image src="/assets/images/building1.png" alt="Building construction project" title="Building construction" width={1200} height={900} sizes="(max-width: 740px) 70vw, (max-width: 1040px) 46vw, 26vw" loading="lazy" />
             </div>
             <div className={styles.imageContainer}>
-              <img src="/assets/images/plan1.png" alt="Interior design project in Kochi by KochiPlaza Constructions" title="Interior Design Services Kerala" />
+              <Image src="/assets/images/plan1.png" alt="Interior design plan" title="Interior design" width={1200} height={900} sizes="(max-width: 740px) 70vw, (max-width: 1040px) 46vw, 26vw" loading="lazy" />
             </div>
           </div>
           {/* <div ref={imageFull} className={styles.imageFullContainer}>

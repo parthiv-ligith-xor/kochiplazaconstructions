@@ -5,26 +5,29 @@ import Content from "./components/Content";
 import Footer from "../components/Footer/Footer";
 import Marquee from "../components/Marquee/Marquee";
 import Nav from "../components/Nav/Nav";
+import { SITE_URL } from "../../lib/site";
 
 // Metadata for SEO
 export const metadata = {
-    title: "Home Remodeling & Renovation Services Kochi | Kerala",
-    description: "Expert home remodeling and renovation services in Kochi, Kerala. Transform your space with modern kitchens, luxury bathrooms, and complete home makeovers by KochiPlaza Constructions.",
-    keywords: "Home Renovation Kochi, House Remodeling Kerala, Kitchen Renovation Ernakulam, Bathroom Remodeling Kochi, Whole House Renovation Kerala, KochiPlaza Constructions",
+    title: "Home Renovation in Kochi | KochiPlaza Constructions",
+    description: "Explore home remodeling and renovation services in Kochi, including kitchen, bathroom, and whole-home updates by KochiPlaza Constructions.",
     openGraph: {
-        title: "Home Remodeling & Renovation Services Kochi | Kerala",
-        description: "Transform your home with expert renovation services. Kitchens, bathrooms, and complete makeovers.",
+        title: "Home Renovation in Kochi | KochiPlaza Constructions",
+        description: "Home remodeling and renovation in Kochi, including kitchen, bathroom, and whole-home updates.",
         type: "website",
         locale: "en_IN",
         siteName: "KochiPlaza Constructions",
+        url: `${SITE_URL}/remodeling-renovation`,
+        images: [{ url: "/assets/images/i1.jpg", width: 1200, height: 630, alt: "Renovated home interior" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Home Renovation Services Kochi",
-        description: "Premium home renovations by KochiPlaza Constructions.",
+        title: "Home Renovation in Kochi | KochiPlaza Constructions",
+        description: "Home remodeling and renovation services in Kochi.",
+        images: ["/assets/images/i1.jpg"],
     },
     alternates: {
-        canonical: "https://kochiplaza.in/remodeling-renovation",
+        canonical: "/remodeling-renovation",
     },
 };
 
@@ -33,17 +36,14 @@ const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Remodeling and Renovation",
+    "url": `${SITE_URL}/remodeling-renovation`,
+    "@id": `${SITE_URL}/remodeling-renovation#service`,
     "provider": {
-        "@type": "ConstructionCompany",
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "KochiPlaza Constructions",
-        "url": "https://kochiplaza.in",
-        "logo": "https://kochiplaza.in/assets/images/logo.png",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Kochi",
-            "addressRegion": "Kerala",
-            "addressCountry": "IN"
-        },
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/assets/images/logo.png`,
         "telephone": "+919895169005"
     },
     "areaServed": {

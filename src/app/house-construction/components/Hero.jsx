@@ -18,8 +18,8 @@ export default function Hero() {
         <div className={styles.heroContainer}>
             <div className={styles.contentWrapper}>
                 <div className={styles.textContent}>
-                    <h2 className={styles.genre}>{heroContent.title}</h2>
-                    <h4 className={styles.title}>{heroContent.subtitle}</h4>
+                    <h1 className={styles.genre}>{heroContent.title}</h1>
+                    <p className={styles.title}>{heroContent.subtitle}</p>
                     <p className={styles.subtitle}>{heroContent.description}</p>
 
                     <div className={styles.buttonGroup}>
@@ -35,7 +35,10 @@ export default function Hero() {
                  The ThreeDObject component handles the animation logic. */}
                         <ThreeDObject
                             src="/assets/images/creation_2344042398.png"
-                            alt="House Construction 3D Model"
+                            alt="Residential construction model"
+                            width={1080}
+                            height={1080}
+                            priority
                         />
                     </div>
                 </div>

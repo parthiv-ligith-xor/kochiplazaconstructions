@@ -16,7 +16,7 @@ const reasons = [
         title: "Modern Techniques",
         genre: "Innovation",
         longDescription: "Leveraging the latest in construction technology, from BIM modeling to advanced formwork systems. We reduce waste, optimize timelines, and deliver precision that traditional methods can't match.",
-        src: "/assets/images/house1.jpg",
+        src: "/assets/images/house1.png",
         color: "#977F6D"
     },
     {

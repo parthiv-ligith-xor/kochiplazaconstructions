@@ -5,26 +5,29 @@ import Content from "./components/Content";
 import Footer from "../components/Footer/Footer";
 import Marquee from "../components/Marquee/Marquee";
 import Nav from "../components/Nav/Nav";
+import { SITE_URL } from "../../lib/site";
 
 // Metadata for SEO
 export const metadata = {
-    title: "Swimming Pool Construction Kochi | Pool Design & Maintenance Kerala",
-    description: "Expert swimming pool construction, design, and maintenance services in Kochi, Kerala. Custom pools, readymade pools, filtration systems, and pool renovation solutions by KochiPlaza Constructions.",
-    keywords: "Swimming Pool Construction Kochi, Pool Builders Kerala, Custom Pool Design, Readymade Pools Kerala, Pool Maintenance Kochi, Pool Filtration Systems, Pool Renovation Kerala, KochiPlaza Constructions",
+    title: "Swimming Pool Construction in Kochi | KochiPlaza",
+    description: "KochiPlaza Constructions designs and builds residential and commercial pools, including pool finishes, vinyl liners, filtration equipment, and project handover.",
     openGraph: {
-        title: "Swimming Pool Construction Services Kochi | Kerala",
-        description: "Complete swimming pool solutions: Design, Build, Maintain. Leading pool contractors in Kerala.",
+        title: "Swimming Pool Construction in Kochi | KochiPlaza",
+        description: "Residential and commercial pool design and construction, with finishes, liners, and filtration equipment.",
         type: "website",
         locale: "en_IN",
         siteName: "KochiPlaza Constructions",
+        url: `${SITE_URL}/pool-construction`,
+        images: [{ url: "/assets/images/f1.png", width: 1200, height: 630, alt: "Swimming pool design" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Swimming Pool Construction Kochi",
-        description: "Expert pool construction services by KochiPlaza Constructions.",
+        title: "Swimming Pool Construction in Kochi | KochiPlaza",
+        description: "Residential and commercial swimming pool design and construction in Kochi.",
+        images: ["/assets/images/f1.png"],
     },
     alternates: {
-        canonical: "https://kochiplaza.in/pool-construction",
+        canonical: "/pool-construction",
     },
 };
 
@@ -33,17 +36,14 @@ const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Swimming Pool Construction",
+    "url": `${SITE_URL}/pool-construction`,
+    "@id": `${SITE_URL}/pool-construction#service`,
     "provider": {
-        "@type": "ConstructionCompany",
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "KochiPlaza Constructions",
-        "url": "https://kochiplaza.in",
-        "logo": "https://kochiplaza.in/assets/images/logo.png",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Kochi",
-            "addressRegion": "Kerala",
-            "addressCountry": "IN"
-        },
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/assets/images/logo.png`,
         "telephone": "+919895169005"
     },
     "areaServed": {

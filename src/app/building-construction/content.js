@@ -20,40 +20,40 @@ export const projectsContent = [
     {
         title: "Structural Integrity",
         genre: "Our Promise",
-        shortDescription: "Building trust through strength and safety.",
-        longDescription: "We don't just build structures; we build trust. Our rigid adherence to safety standards and structural engineering principles ensures your building stands strong for generations. We use premium grade steel and cement, tested for durability.",
+        shortDescription: "Discuss structural requirements for your building project.",
+        longDescription: "Structural requirements, materials, and project scope should be reviewed and agreed before construction begins.",
         src: "/assets/images/building2.png",
         color: "#BBACAF"
     },
     {
         title: "Modern Techniques",
         genre: "Innovation",
-        shortDescription: "Advanced methods for superior results.",
-        longDescription: "Leveraging the latest in construction technology, from BIM modeling to advanced formwork systems. We reduce waste, optimize timelines, and deliver precision that traditional methods can't match.",
+        shortDescription: "Review suitable construction methods for your project.",
+        longDescription: "Construction methods and material choices depend on the building design, site, and agreed project requirements.",
         src: "/assets/images/house5.png",
         color: "#977F6D"
     },
     {
-        title: "Expertise",
-        genre: "High & Low Rise",
-        shortDescription: "Versatile capabilities for any scale.",
-        longDescription: "Whether it's a cozy villa or a sprawling commercial complex, our team has the verified expertise to handle projects of any scale. We understand the unique zoning and structural requirements for different building types in Kerala.",
+        title: "Project Scope",
+        genre: "Planning",
+        shortDescription: "Discuss the scale and requirements of your building project.",
+        longDescription: "Talk with the team about the project type, site, structural requirements, and scope before deciding on next steps.",
         src: "/assets/images/house2.jpg",
         color: "#C2491D"
     },
     {
-        title: "On-Time Delivery",
-        genre: "Reliability",
-        shortDescription: "Respecting your time and schedule.",
-        longDescription: "We respect your time. Our project management systems track every milestone, ensuring we hand over the keys exactly when promised. No excuses, just results.",
+        title: "Project Milestones",
+        genre: "Planning",
+        shortDescription: "Agree on project milestones and schedule in advance.",
+        longDescription: "Discuss the project schedule, milestones, and handover requirements and include agreed terms in the project contract.",
         src: "/assets/images/house3.png",
         color: "#B62429"
     },
     {
-        title: "Transparent Management",
-        genre: "Trust",
-        shortDescription: "Clear communication, no hidden costs.",
-        longDescription: "No hidden costs. No surprises. We provide regular updates, photographic evidence of progress, and transparent billing so you are always in the loop regarding your project's status.",
+        title: "Scope and Costs",
+        genre: "Project Planning",
+        shortDescription: "Request a written scope and cost breakdown.",
+        longDescription: "Review project scope, pricing, and how changes are handled in writing before work begins.",
         src: "/assets/images/plan1.png",
         color: "#88A28D"
     }

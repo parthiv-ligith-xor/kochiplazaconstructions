@@ -73,7 +73,7 @@ export default function Footer() {
             <div className={styles.infoBlock}>
               <h4>Contact</h4>
               <p><a href="tel:+919895169005">📞 +91 98951 69005</a></p>
-              <p><a href="mailto:info@kochiplaza.com">✉️ info@kochiplaza.com</a></p>
+              <p><a href="mailto:ligith@gmail.com?subject=Project%20enquiry%20for%20KochiPlaza">Request a Free Consultation</a></p>
             </div>
 
             <div className={styles.infoBlock}>

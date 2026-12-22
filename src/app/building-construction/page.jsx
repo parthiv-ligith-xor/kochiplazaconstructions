@@ -5,28 +5,29 @@ import Content from "./components/Content";
 import Footer from "../components/Footer/Footer";
 import Marquee from "../components/Marquee/Marquee";
 import Nav from "../components/Nav/Nav";
+import { SITE_URL } from "../../lib/site";
 
 // Metadata for SEO
 export const metadata = {
-    title: "Building Construction Services Kochi | Commercial Builders Kerala",
-    description: "Expert building construction services in Kochi, Ernakulam and across Kerala. KochiPlaza Constructions delivers turnkey commercial projects, office complexes, and sustainable buildings with structural excellence.",
-    keywords: "Building Construction Kochi, Commercial Builders Kerala, Office Construction Ernakulam, Turnkey Projects Kerala, KochiPlaza Constructions, Structural Engineering, Commercial Complex Builders",
+    title: "Building Construction in Kochi | KochiPlaza Constructions",
+    description: "KochiPlaza Constructions provides commercial building construction in Kochi, from structural planning to project completion.",
     openGraph: {
-        title: "Building Construction Services Kochi | Commercial Builders Kerala",
-        description: "Expert building construction services from foundation to finish. Leading commercial builders in Kochi serving all of Kerala.",
-        // images: [{ url: "/assets/images/building2.png", width: 1200, height: 630, alt: "Building Construction" }],
+        title: "Building Construction in Kochi | KochiPlaza Constructions",
+        description: "Commercial building construction in Kochi, from structural planning to completion.",
         type: "website",
         locale: "en_IN",
         siteName: "KochiPlaza Constructions",
+        url: `${SITE_URL}/building-construction`,
+        images: [{ url: "/assets/images/building2.png", width: 1200, height: 630, alt: "Building construction" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Building Construction Services Kochi",
-        description: "Premium building construction by KochiPlaza Constructions.",
-        // images: ["/assets/images/building2.png"],
+        title: "Building Construction in Kochi | KochiPlaza Constructions",
+        description: "Commercial building construction in Kochi, from planning to completion.",
+        images: ["/assets/images/building2.png"],
     },
     alternates: {
-        canonical: "https://kochiplaza.in/building-construction",
+        canonical: "/building-construction",
     },
 };
 
@@ -35,17 +36,14 @@ const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Building Construction",
+    "url": `${SITE_URL}/building-construction`,
+    "@id": `${SITE_URL}/building-construction#service`,
     "provider": {
-        "@type": "ConstructionCompany",
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "KochiPlaza Constructions",
-        "url": "https://kochiplaza.in",
-        "logo": "https://kochiplaza.in/assets/images/logo.png",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Kochi",
-            "addressRegion": "Kerala",
-            "addressCountry": "IN"
-        },
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/assets/images/logo.png`,
         "telephone": "+919895169005"
     },
     "areaServed": {

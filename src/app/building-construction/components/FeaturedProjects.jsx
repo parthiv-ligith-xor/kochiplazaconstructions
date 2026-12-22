@@ -3,7 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const projects = [
-    { id: 1, src: "/assets/images/house1.jpg", title: "Luxury Villa", location: "Kochi" },
+    { id: 1, src: "/assets/images/house1.png", title: "Residential project", location: "Kochi" },
     { id: 2, src: "/assets/images/house2.jpg", title: "Corporate HQ", location: "Ernakulam" },
     { id: 3, src: "/assets/images/house3.png", title: "Skyline Apartments", location: "Trivandrum" },
     { id: 4, src: "/assets/images/building1.png", title: "Shopping Complex", location: "Thrissur" },

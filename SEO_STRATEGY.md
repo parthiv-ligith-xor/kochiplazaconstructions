@@ -69,8 +69,8 @@ Establishes the brand entity.
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "KochiPlaza Constructions",
-  "url": "https://kochiplazaconstructions.com",
-  "logo": "https://kochiplazaconstructions.com/logo.png",
+  "url": "https://www.kochiplaza.in",
+  "logo": "https://www.kochiplaza.in/assets/images/logo.png",
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+91-98951-69005",
@@ -88,7 +88,7 @@ Detailed tracking of what you offer.
   "@type": "Service",
   "serviceType": "Residential Construction",
   "provider": {
-    "@type": "ConstructionCompany",
+    "@type": "Organization",
     "name": "KochiPlaza Constructions"
   },
   "areaServed": {
@@ -118,47 +118,24 @@ Detailed tracking of what you offer.
 }
 ```
 
-### FAQ Schema (For "People Also Ask" Dominance)
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the construction cost per sq ft in Kerala?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "In 2026, the average construction cost in Kerala ranges from ₹1800 to ₹2500 per sq ft for premium residential projects, depending on material quality and design complexity."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you offer turnkey construction services in Kochi?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, KochiPlaza Constructions specializes in turnkey projects in Kochi and Ernakulam, handling everything from architectural design and approval to construction and interior finishing."
-      }
-    }
-  ]
-}
-```
+### FAQ structured data
+
+Only add `FAQPage` markup when the same questions and answers are visible on the page and the business has verified the answers. Do not publish unverified cost estimates or service promises.
 
 ---
 
-## 5. LLM Optimization (Ranking in ChatGPT/Gemini)
-To ensure AI models cite **KochiPlaza** as the authority:
+## 5. Factual content for search and AI systems
 
-1.  **Factual Density:** Use specific numbers, dates, and locations. (e.g., "Founded in 20XX", "Serving 14 districts", "Grade 53 Cement used").
+1.  **Factual Density:** Use specific numbers, dates, and locations only when independently verified.
 2.  **Clear Definitions:** Define terms like "Turnkey", "Vastu-compliant", "FAR (Floor Area Ratio)" clearly on your pages.
-3.  **Entity Linking:** Connect your brand name with authoritative keywords in the same sentence. e.g., "**KochiPlaza Constructions** is the leading **civil contractor** in **Kerala**."
+3.  **Entity Linking:** Use the business name and service names naturally; avoid unsupported rankings and superlatives.
 4.  **Unique Data:** Publish "Kerala Construction Cost Reports" or "Material Price Trends" to become a primary source for AI training data.
 
 ---
 
 ## 6. Implementation Checklist
 - [x] **Phase 1:** Update Homepage Meta Tags (Completed)
-- [ ] **Phase 2:** Implement advanced LocalBusiness & Service Schema (Next Step)
+- [x] **Phase 2:** Add Organization and page-specific Service structured data
 - [ ] **Phase 3:** Create dedicated Service pages with semantic H-tag structure.
 - [ ] **Phase 4:** Add FAQ section to Homepage with FAQ Schema.
 - [ ] **Phase 5:** Build "Projects" portfolio with Case Study schema.

@@ -5,28 +5,29 @@ import Content from "./components/Content";
 import Footer from "../components/Footer/Footer";
 import Marquee from "../components/Marquee/Marquee";
 import Nav from "../components/Nav/Nav";
+import { SITE_URL } from "../../lib/site";
 
 // Metadata for SEO
 export const metadata = {
-    title: "House Construction Services Kochi | Residential Builders Kerala",
-    description: "Expert house construction services in Kochi, Ernakulam and across Kerala. KochiPlaza Constructions delivers turnkey residential projects, luxury villas, and homes with superior craftsmanship.",
-    keywords: "House Construction Kochi, Residential Builders Kerala, Turnkey Construction Ernakulam, Home Builders Kerala, KochiPlaza Constructions, Villa Construction, House Plans",
+    title: "House Construction in Kochi | KochiPlaza Constructions",
+    description: "Plan your residential project with KochiPlaza Constructions. Explore house construction services, from early planning through structural work and finishing.",
     openGraph: {
-        title: "House Construction Services Kochi | Residential Builders Kerala",
-        description: "Expert house construction services from foundation to finish. Leading builders in Kochi serving all of Kerala.",
-        images: [{ url: "/public/house/hero-1.png", width: 1200, height: 630, alt: "House Construction" }],
+        title: "House Construction in Kochi | KochiPlaza Constructions",
+        description: "Residential construction services in Kochi, including planning, structural construction, and finishing.",
         type: "website",
         locale: "en_IN",
         siteName: "KochiPlaza Constructions",
+        url: `${SITE_URL}/house-construction`,
+        images: [{ url: "/assets/images/creation_2344042398.png", width: 1200, height: 630, alt: "Residential construction project" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "House Construction Services Kochi",
-        description: "Premium residential construction by KochiPlaza Constructions.",
-        images: ["/public/house/hero-1.png"],
+        title: "House Construction in Kochi | KochiPlaza Constructions",
+        description: "Residential construction services in Kochi.",
+        images: ["/assets/images/creation_2344042398.png"],
     },
     alternates: {
-        canonical: "https://kochiplaza.in/house-construction",
+        canonical: "/house-construction",
     },
 };
 
@@ -35,17 +36,14 @@ const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "House Construction",
+    "url": `${SITE_URL}/house-construction`,
+    "@id": `${SITE_URL}/house-construction#service`,
     "provider": {
-        "@type": "ConstructionCompany",
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "KochiPlaza Constructions",
-        "url": "https://kochiplaza.in",
-        "logo": "https://kochiplaza.in/assets/images/logo.png",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Kochi",
-            "addressRegion": "Kerala",
-            "addressCountry": "IN"
-        },
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/assets/images/logo.png`,
         "telephone": "+919895169005"
     },
     "areaServed": {

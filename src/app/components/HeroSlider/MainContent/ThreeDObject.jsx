@@ -1,10 +1,20 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring, useVelocity } from "framer-motion";
 import styles from "./threedobject.module.scss";
 
-export default function ThreeDObject({ src, alt }) {
+const MotionImage = motion(Image);
+
+export default function ThreeDObject({
+    src,
+    alt,
+    width = 1200,
+    height = 800,
+    sizes = "(max-width: 1000px) 85vw, 40vw",
+    priority = false,
+}) {
     const containerRef = useRef(null);
 
     // 1. Scroll Detection Setup
@@ -82,9 +92,13 @@ export default function ThreeDObject({ src, alt }) {
                     }}
                 >
                     {/* Layer 3: Continuous Floating (Additive) */}
-                    <motion.img
+                    <MotionImage
                         src={src}
                         alt={alt}
+                        width={width}
+                        height={height}
+                        sizes={sizes}
+                        priority={priority}
                         className={styles.image}
                         animate={{
                             y: [0, -15, 0] // Floating bob

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import gsap from "gsap";
 import styles from "./content.module.scss";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import ThreeDObject from "./ThreeDObject";
 
 export default function NextImageSlider({
@@ -109,14 +110,21 @@ export default function NextImageSlider({
               {item.src.includes("creation_2344042398.png") ? (
                 <ThreeDObject
                   src={item.src}
-                  alt={`${item.title} - ${item.genre} by KochiPlaza Constructions in Kochi, Kerala`}
+                  alt={`${item.title} — ${item.genre}`}
+                  width={1080}
+                  height={1080}
+                  priority
                 />
               ) : (
-                <img
+                <Image
                   src={item.src}
-                  alt={`${item.title} - ${item.genre} by KochiPlaza Constructions in Kochi, Kerala`}
+                  alt={`${item.title} — ${item.genre}`}
+                  width={1200}
+                  height={1600}
+                  sizes="(max-width: 1000px) 60vw, 28vw"
+                  priority={isCurrent}
                   className={styles.currentImage}
-                  title={`${item.title} - Best Construction Company in Kerala`}
+                  title={`${item.title} (${item.genre})`}
                 />
               )}
             </div>
@@ -124,8 +132,8 @@ export default function NextImageSlider({
         })}
       </div>
       <div className={styles.infos}>
-        <h2 className={styles.genre}>{content[newCurrentIndex].genre}</h2>
-        <h4 className={styles.title}>{content[newCurrentIndex].title}</h4>
+        <h1 className={styles.genre}>Construction Company in Kochi and Kerala</h1>
+        <p className={styles.title}>{content[newCurrentIndex].title}</p>
         <p className={styles.description}>
           {content[newCurrentIndex].shortDescription}
         </p>

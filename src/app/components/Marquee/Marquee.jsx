@@ -88,7 +88,7 @@ export default function VelocityScroll({ default_velocity = 1, className }) {
                 KOCHIPLAZA CONSTRUCTIONS &nbsp; RESIDENTIAL &nbsp; COMMERCIAL &nbsp; TURNKEY &nbsp; RENOVATION &nbsp; INTERIOR DESIGN &nbsp;
             </ParallaxText>
             <ParallaxText baseVelocity={-default_velocity} className={className}>
-                BEST IN KEPALA &nbsp; PREMIUM QUALITY &nbsp; SUSTAINABLE &nbsp; MODERN DESIGN &nbsp; TRUSTED BUILDERS &nbsp;
+                BEST IN KERALA &nbsp; PREMIUM QUALITY &nbsp; SUSTAINABLE &nbsp; MODERN DESIGN &nbsp; TRUSTED BUILDERS &nbsp;
             </ParallaxText>
         </section>
     );
